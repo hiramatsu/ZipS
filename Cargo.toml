@@ -1,0 +1,18 @@
+[package]
+name = "zips"
+version = "0.1.0"
+edition = "2021"
+description = "macOS向けZipアーカイバーCLI"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+eframe = { version = "0.32", features = ["persistence"] }
+rfd = "0.15"
+serde = { version = "1", features = ["derive"] }
+walkdir = "2"
+zip = { version = "2", default-features = false, features = ["deflate", "time"] }
+
+[profile.release]
+lto = true
+strip = true
